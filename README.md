@@ -13,8 +13,8 @@ Reacción al informe «La Franquicia Española en el Mundo 2025» (AEF, con ICEX
 | 4–8 s | 27,4 % opera en el exterior; +0,96 % en un año (311 → 314) |
 | 8–12 s | Mapa: 139 países, 18.929 locales; Portugal 176, México 101, Andorra 95 |
 | 12–16 s | Mapa de España: Cataluña lidera (106 de 320 centrales), Madrid 90 de 423 |
-| 16–20 s | Logo de ATR, «Catalana. En 9 países.» y montaje del NOW! International Summit |
-| 20–24,5 s | Corte de cinta de la Concept Store Barcelona Les Corts y cierre: «Salir fuera no es copiar y pegar la tienda. Seguimos.» |
+| 16–20 s | Logo de ATR, «Catalana. 5 países operativos.», «11, el objetivo para 2027» y montaje del NOW! International Summit |
+| 20–24,5 s | Corte de cinta de la Concept Store Barcelona Les Corts y cierre que vuelve al dato inicial: «Solo 314 de 1.144 salen fuera. Porque salir no es copiar y pegar la tienda. Seguimos.» |
 
 Música: `public/audio/future-minimal.mp3`. Clips (640×360 originales, escalados a 2×): `public/clips/`. Logo: `public/atr-logo.png`.
 

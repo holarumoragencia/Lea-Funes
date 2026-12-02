@@ -355,7 +355,7 @@ const SceneShare: React.FC<{ dur: number }> = ({ dur }) => {
             <GradientText>{pct}%</GradientText>
           </div>
           <div style={{ ...lbl, fontFamily: DISPLAY, fontWeight: 600, fontSize: 50, color: L.ink, marginTop: 14, lineHeight: 1.15 }}>
-            de nuestras franquicias
+            de las franquicias españolas
             <br />
             opera en el exterior
           </div>
@@ -672,17 +672,17 @@ const SceneATR: React.FC<{ dur: number }> = ({ dur }) => {
           <div style={{ ...title, fontFamily: DISPLAY, fontWeight: 800, fontSize: 104, letterSpacing: -4, lineHeight: 1.02, marginTop: 40, color: L.ink }}>
             Catalana.
             <br />
-            <GradientText>En 9 países.</GradientText>
+            <GradientText>5 países operativos.</GradientText>
           </div>
           <div style={{ ...bottom, fontFamily: DISPLAY, fontWeight: 600, fontSize: 44, color: L.ink, marginTop: 34 }}>
-            Donde pocas redes llegan.
+            <span style={{ color: L.berry, fontWeight: 800 }}>11</span>, el objetivo para 2027.
           </div>
         </div>
         <div
           style={{
             position: "relative",
-            width: 1000,
-            height: 562,
+            width: 900,
+            height: 506,
             borderRadius: 36,
             overflow: "hidden",
             boxShadow: "0 40px 80px -40px rgba(22,20,26,0.45)",
@@ -693,7 +693,7 @@ const SceneATR: React.FC<{ dur: number }> = ({ dur }) => {
           {MONTAGE.map((src, i) => (
             <Sequence key={src} from={i * cut} durationInFrames={i === MONTAGE.length - 1 ? dur - i * cut : cut}>
               <AbsoluteFill>
-                <VideoCard src={src} width={1000} height={562} style={{ borderRadius: 0, boxShadow: "none" }} />
+                <VideoCard src={src} width={900} height={506} style={{ borderRadius: 0, boxShadow: "none" }} />
               </AbsoluteFill>
             </Sequence>
           ))}
@@ -710,11 +710,26 @@ const SceneATR: React.FC<{ dur: number }> = ({ dur }) => {
               gap: 8,
             }}
           >
-            {Array.from({ length: 9 }, (_, i) => {
-              const s = spring({ frame: frame - BEAT - i * (BEAT / 2), fps, config: { damping: 12 } });
-              return <div key={i} style={{ width: 18, height: 18, borderRadius: "50%", background: GRADIENT_L, transform: `scale(${s})` }} />;
+            {/* 5 países operativos de 11 previstos para 2027 */}
+            {Array.from({ length: 11 }, (_, i) => {
+              const s = spring({ frame: frame - BEAT - i * (BEAT / 3), fps, config: { damping: 12 } });
+              const active = i < 5;
+              return (
+                <div
+                  key={i}
+                  style={{
+                    width: 18,
+                    height: 18,
+                    borderRadius: "50%",
+                    background: active ? GRADIENT_L : "transparent",
+                    border: active ? "none" : `2px solid ${L.berry}66`,
+                    boxSizing: "border-box",
+                    transform: `scale(${s})`,
+                  }}
+                />
+              );
             })}
-            <span style={{ fontFamily: DISPLAY, fontWeight: 700, fontSize: 24, color: L.ink, marginLeft: 8 }}>9 países</span>
+            <span style={{ fontFamily: DISPLAY, fontWeight: 700, fontSize: 24, color: L.ink, marginLeft: 8 }}>5 de 11 · 2027</span>
           </div>
         </div>
       </AbsoluteFill>
@@ -722,24 +737,27 @@ const SceneATR: React.FC<{ dur: number }> = ({ dur }) => {
   );
 };
 
-// ---------- Escena 6: cierre con la inauguración ----------
+// ---------- Escena 6: cierre con la inauguración, volviendo al dato inicial ----------
 const SceneClose: React.FC = () => {
   const frame = useCurrentFrame();
   const a = useReveal(4, 22);
-  const b = useReveal(Math.round(BEAT * 3), 22);
+  const m = useReveal(Math.round(BEAT * 2), 22);
+  const b = useReveal(Math.round(BEAT * 4), 22);
   const line = interpolate(frame, [14, 44], [0, 1], { ...clamp, easing: easeOut });
   return (
     <AbsoluteFill style={{ flexDirection: "row", alignItems: "center", padding: "110px 110px 0", gap: 80 }}>
       <VideoCard src="clips/inauguracion.mp4" width={720} height={524} />
       <div style={{ flex: 1 }}>
         <div style={{ ...a, fontFamily: DISPLAY, fontWeight: 800, fontSize: 92, letterSpacing: -4, lineHeight: 1.04, color: L.ink }}>
-          Salir fuera
+          Solo 314 de 1.144
           <br />
-          no es copiar y pegar
-          <br />
-          <GradientText>la tienda.</GradientText>
+          <GradientText>salen fuera.</GradientText>
         </div>
-        <div style={{ width: 300 * line, height: 4, borderRadius: 2, background: GRADIENT_L, margin: "44px 0 34px" }} />
+        <div style={{ width: 300 * line, height: 4, borderRadius: 2, background: GRADIENT_L, margin: "40px 0 30px" }} />
+        <div style={{ ...m, fontFamily: DISPLAY, fontWeight: 600, fontSize: 46, lineHeight: 1.15, color: L.ink, marginBottom: 34 }}>
+          Porque salir no es copiar
+          <br />y pegar la tienda.
+        </div>
         <div style={{ ...b, display: "flex", alignItems: "center", gap: 36 }}>
           <span style={{ fontFamily: DISPLAY, fontWeight: 700, fontSize: 58, color: L.berry }}>Seguimos.</span>
           <Img src={staticFile("atr-logo.png")} style={{ width: 150 }} />
