@@ -14,7 +14,7 @@ Reacción al informe «La Franquicia Española en el Mundo 2025» (AEF, con ICEX
 | 8–12 s | Mapa: 139 países, 18.929 locales; Portugal 176, México 101, Andorra 95 |
 | 12–16 s | Mapa de España: Cataluña lidera (106 de 320 centrales), Madrid 90 de 423 |
 | 16–20 s | Logo de ATR, «Catalana. 5 países operativos.», «11, el objetivo para 2027» y montaje del NOW! International Summit |
-| 20–24,5 s | Corte de cinta de la Concept Store Barcelona Les Corts y cierre que vuelve al dato inicial: «Solo 314 de 1.144 salen fuera. Porque salir no es copiar y pegar la tienda. Seguimos.» |
+| 20–24,5 s | Corte de cinta de la Concept Store Barcelona Les Corts y cierre que vuelve al dato inicial: «De 1.144 franquicias españolas, solo 314 operan fuera de España. Aquí tu Reforma es una de ellas.» |
 
 Música: `public/audio/future-minimal.mp3`. Clips (640×360 originales, escalados a 2×): `public/clips/`. Logo: `public/atr-logo.png`.
 

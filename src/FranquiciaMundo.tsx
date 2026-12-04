@@ -741,27 +741,24 @@ const SceneATR: React.FC<{ dur: number }> = ({ dur }) => {
 const SceneClose: React.FC = () => {
   const frame = useCurrentFrame();
   const a = useReveal(4, 22);
-  const m = useReveal(Math.round(BEAT * 2), 22);
-  const b = useReveal(Math.round(BEAT * 4), 22);
+  const b = useReveal(Math.round(BEAT * 3), 22);
   const line = interpolate(frame, [14, 44], [0, 1], { ...clamp, easing: easeOut });
   return (
     <AbsoluteFill style={{ flexDirection: "row", alignItems: "center", padding: "110px 110px 0", gap: 80 }}>
       <VideoCard src="clips/inauguracion.mp4" width={720} height={524} />
       <div style={{ flex: 1 }}>
-        <div style={{ ...a, fontFamily: DISPLAY, fontWeight: 800, fontSize: 92, letterSpacing: -4, lineHeight: 1.04, color: L.ink }}>
-          Solo 314 de 1.144
+        <div style={{ ...a, fontFamily: DISPLAY, fontWeight: 700, fontSize: 52, lineHeight: 1.15, letterSpacing: -1.5, color: L.ink }}>
+          De 1.144 franquicias españolas,
           <br />
-          <GradientText>salen fuera.</GradientText>
+          solo 314 operan fuera de España.
         </div>
-        <div style={{ width: 300 * line, height: 4, borderRadius: 2, background: GRADIENT_L, margin: "40px 0 30px" }} />
-        <div style={{ ...m, fontFamily: DISPLAY, fontWeight: 600, fontSize: 46, lineHeight: 1.15, color: L.ink, marginBottom: 34 }}>
-          Porque salir no es copiar
-          <br />y pegar la tienda.
+        <div style={{ width: 300 * line, height: 4, borderRadius: 2, background: GRADIENT_L, margin: "40px 0 36px" }} />
+        <div style={{ ...b, fontFamily: DISPLAY, fontWeight: 800, fontSize: 88, letterSpacing: -4, lineHeight: 1.04, color: L.ink }}>
+          Aquí tu Reforma
+          <br />
+          <GradientText>es una de ellas.</GradientText>
         </div>
-        <div style={{ ...b, display: "flex", alignItems: "center", gap: 36 }}>
-          <span style={{ fontFamily: DISPLAY, fontWeight: 700, fontSize: 58, color: L.berry }}>Seguimos.</span>
-          <Img src={staticFile("atr-logo.png")} style={{ width: 150 }} />
-        </div>
+        <Img src={staticFile("atr-logo.png")} style={{ ...b, width: 170, marginTop: 40 }} />
       </div>
     </AbsoluteFill>
   );
