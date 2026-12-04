@@ -748,15 +748,15 @@ const SceneClose: React.FC = () => {
       <VideoCard src="clips/inauguracion.mp4" width={720} height={524} />
       <div style={{ flex: 1 }}>
         <div style={{ ...a, fontFamily: DISPLAY, fontWeight: 700, fontSize: 52, lineHeight: 1.15, letterSpacing: -1.5, color: L.ink }}>
-          De 1.144 franquicias españolas,
+          Solo el <span style={{ color: L.berry, fontWeight: 800 }}>27,4 %</span> de las franquicias
           <br />
-          solo 314 operan fuera de España.
+          españolas opera en el exterior.
         </div>
         <div style={{ width: 300 * line, height: 4, borderRadius: 2, background: GRADIENT_L, margin: "40px 0 36px" }} />
         <div style={{ ...b, fontFamily: DISPLAY, fontWeight: 800, fontSize: 88, letterSpacing: -4, lineHeight: 1.04, color: L.ink }}>
           Aquí tu Reforma
           <br />
-          <GradientText>es una de ellas.</GradientText>
+          <GradientText>está en ese grupo.</GradientText>
         </div>
         <Img src={staticFile("atr-logo.png")} style={{ ...b, width: 170, marginTop: 40 }} />
       </div>
